@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HotToGo — Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #C94F28;
+    --brand-light: #F0825A;
+    --brand-dark: #8C3318;
+    --bg: #FDFAF6;
+    --bg-warm: #F5EFE6;
+    --bg-card: #FFFFFF;
+    --ink: #1A1714;
+    --ink-mid: #4A4542;
+    --ink-muted: #8A8480;
+    --success: #2D7A5F;
+    --success-bg: #EAF4EF;
+    --danger: #A32D2D;
+    --danger-bg: #FDF0F0;
+    --border: rgba(26,23,20,0.10);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    gap: 2rem;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-flame {
+    width: 26px;
+    height: 26px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--brand);
+    background: rgba(201,79,40,0.08);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 84vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+
+  .hero-text { flex: 1; min-width: 0; }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.2rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-h1 .accent { color: var(--brand); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink-mid);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.65;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* ANIMATED FLAME */
+  .hero-visual {
+    flex-shrink: 0;
+    width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flame-wrap {
+    position: relative;
+    width: 220px;
+    height: 280px;
+  }
+
+  .flame-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes flicker1 {
+    0%,100% { transform: scaleX(1) scaleY(1) translateY(0); }
+    25% { transform: scaleX(0.97) scaleY(1.02) translateY(-4px); }
+    50% { transform: scaleX(1.02) scaleY(0.98) translateY(2px); }
+    75% { transform: scaleX(0.98) scaleY(1.01) translateY(-2px); }
+  }
+
+  @keyframes flicker2 {
+    0%,100% { transform: scaleX(1) scaleY(1) translateY(0); }
+    33% { transform: scaleX(1.03) scaleY(0.97) translateY(3px); }
+    66% { transform: scaleX(0.96) scaleY(1.03) translateY(-5px); }
+  }
+
+  @keyframes glow-pulse {
+    0%,100% { opacity: 0.18; r: 60px; }
+    50% { opacity: 0.28; r: 72px; }
+  }
+
+  .f1 { transform-origin: center 80%; animation: flicker1 2.8s ease-in-out infinite; }
+  .f2 { transform-origin: center 80%; animation: flicker2 2.1s ease-in-out infinite 0.4s; }
+  .f3 { transform-origin: center 80%; animation: flicker1 3.2s ease-in-out infinite 0.9s; }
+  .glow-circle { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .f1, .f2, .f3, .glow-circle { animation: none; }
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+  }
+
+  /* METRIC CARDS */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .metric-card.brand { background: var(--brand); border-color: var(--brand); }
+  .metric-card.brand .mc-label { color: rgba(255,255,255,0.7); }
+  .metric-card.brand .mc-value { color: #fff; }
+  .metric-card.brand .mc-sub { color: rgba(255,255,255,0.6); }
+
+  .mc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .mc-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .mc-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .mc-value.pos { color: var(--success); }
+  .mc-value.neg { color: var(--danger); }
+  .mc-value.brand-col { color: var(--brand); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  /* CHART CANVAS */
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  /* YEAR TABS */
+  .tab-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* P&L ROWS */
+  .pl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .pl-row:last-of-type { border-bottom: none; }
+
+  .pl-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-mid);
+  }
+
+  .pl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .pl-dot.green { background: var(--success); }
+
+  .pl-amount { font-weight: 600; color: var(--ink); }
+  .pl-amount.neg { color: var(--danger); }
+  .pl-amount.pos { color: var(--success); }
+
+  .pl-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-warm);
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  /* FORMULA */
+  .formula {
+    background: var(--ink);
+    color: #C4BFBA;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-family: 'Inter', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .formula .f-accent { color: var(--brand-light); }
+  .formula .f-comment { color: #635F5C; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: fixed;
+  }
+
+  .data-table th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-mid);
+    vertical-align: middle;
+  }
+
+  .data-table tbody tr:last-child td {
+    border-bottom: none;
+    background: var(--bg-warm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .data-table .city-name { font-weight: 500; color: var(--ink); }
+  .data-table .target-val { font-weight: 600; color: var(--brand); text-align: right; }
+  .data-table .num { text-align: right; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -1.5rem; padding: 0 1.5rem; }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 12px;
+    margin-left: 6px;
+  }
+
+  .badge-it { background: var(--success-bg); color: var(--success); }
+  .badge-eu { background: #EBF3FD; color: #1A5FA5; }
+  .badge-new { background: #FEF3E8; color: #994A10; }
+
+  /* EV CARDS */
+  .ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.5rem; }
+
+  .ev-card {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .ev-card.highlight {
+    border: 2px solid var(--brand);
+    background: linear-gradient(135deg, #FDF8F5, #FFF);
+  }
+
+  .ev-year { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+
+  .ev-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: var(--brand);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ev-note { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* MILESTONE */
+  .milestones { display: flex; flex-direction: column; gap: 12px; }
+
+  .milestone {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .milestone-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .milestone-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .milestone-detail { font-size: 13px; color: var(--ink-muted); }
+
+  /* PROGRESS BAR */
+  .progress-track {
+    height: 5px;
+    background: var(--bg-warm);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 6px 0 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--brand);
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* LAYOUT HELPERS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 1rem; }
+    section { padding: 3rem 1rem; }
+    .hero { flex-direction: column; gap: 2rem; padding: 3rem 1rem 2rem; }
+    .hero-visual { width: 160px; }
+    .flame-wrap { width: 160px; height: 200px; }
+    .two-col, .three-col, .ev-grid { grid-template-columns: 1fr; }
+  }
+
+  /* CHART LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* SELECTION HIGHLIGHT */
+  ::selection { background: rgba(201,79,40,0.18); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,79,40,0.3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <svg class="nav-flame" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <path d="M13 3C13 3 8 9 8 14a5 5 0 0010 0C18 9 13 3 13 3z" fill="#C94F28"/>
+      <path d="M13 9C13 9 10 13 10 16a3 3 0 006 0C16 13 13 9 13 9z" fill="#F0825A"/>
+    </svg>
+    HotToGo
+  </a>
+  <ul class="nav-links">
+    <li><a href="#market" class="nav-link">Market</a></li>
+    <li><a href="#financials" class="nav-link">Financials</a></li>
+    <li><a href="#expansion" class="nav-link">Expansion</a></li>
+    <li><a href="#valuation" class="nav-link">Valuation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Business Plan — 5-year projection</p>
+    <h1 class="hero-h1">When care<br>can't<br><span class="accent">wait.</span></h1>
+    <p class="hero-sub">HotToGo delivers on-demand support services to the elderly, pregnant women, and injury recovery patients — starting in Turin, scaling across Europe.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">193K</div>
+        <div class="hero-stat-label">Turin target users</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">€51.6M</div>
+        <div class="hero-stat-label">EV at year 5</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">Yr 3</div>
+        <div class="hero-stat-label">Break-even</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="flame-wrap">
+      <svg class="flame-svg" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="85%" r="50%">
+            <stop offset="0%" stop-color="#C94F28" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#C94F28" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="glow-circle" cx="110" cy="240" rx="60" ry="28" fill="url(#glow)"/>
+        <!-- outer flame -->
+        <g class="f1">
+          <path d="M110 20 C110 20 55 90 55 160 C55 202 79 230 110 230 C141 230 165 202 165 160 C165 90 110 20 110 20Z" fill="#C94F28" opacity="0.9"/>
+        </g>
+        <!-- middle flame -->
+        <g class="f2">
+          <path d="M110 55 C110 55 72 115 72 165 C72 196 88 218 110 218 C132 218 148 196 148 165 C148 115 110 55 110 55Z" fill="#E06535" opacity="0.85"/>
+        </g>
+        <!-- inner flame -->
+        <g class="f3">
+          <path d="M110 90 C110 90 88 130 88 168 C88 192 97 208 110 208 C123 208 132 192 132 168 C132 130 110 90 110 90Z" fill="#F0825A"/>
+        </g>
+        <!-- core highlight -->
+        <path d="M110 130 C110 130 98 155 98 172 C98 185 103 195 110 195 C117 195 122 185 122 172 C122 155 110 130 110 130Z" fill="#FAC28A" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET -->
+<section id="market">
+  <p class="section-eyebrow">Section 01</p>
+  <h2 class="section-title">Target market — Turin</h2>
+  <p class="section-sub">Three overlapping user groups, deduplicated to avoid double-counting the elderly in injury statistics.</p>
+
+  <div class="metric-grid">
+    <div class="metric-card brand">
+      <div class="mc-label">Total TAM</div>
+      <div class="mc-value">193,000</div>
+      <div class="mc-sub">deduplicated users</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Elderly 65+</div>
+      <div class="mc-value brand-col">175,000</div>
+      <div class="mc-sub">ISTAT — 90.7%</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Pregnant women</div>
+      <div class="mc-value">5,200</div>
+      <div class="mc-sub">ISTAT — 2.7%</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Injury recovery</div>
+      <div class="mc-value">12,800</div>
+      <div class="mc-sub">INAIL est. — 6.6%</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Market composition</div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="mktChart" role="img" aria-label="Donut chart: Elderly 90.7%, Pregnant 2.7%, Injuries 6.6%">Elderly 175,000 — Pregnant 5,200 — Injuries 12,800</canvas>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#C94F28"></span>Elderly 90.7%</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2D7A5F"></span>Pregnant 2.7%</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#4A8AC4"></span>Injuries 6.6%</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Revenue formula</div>
+      <div class="formula">
+<span class="f-comment">// Revenue formula</span>
+Revenue = (<span class="f-accent">%users</span> × monthly_hours
+  × 12 × rate) <span class="f-accent">/ 2</span>
+
+<span class="f-comment">// ÷2 corrects for linear growth</span>
+<span class="f-comment">// (0% → X% ≈ avg X/2 over year)</span>
+
+monthly_hours_per_user = <span class="f-accent">4h</span>
+
+<span class="f-comment">// Injury deduplication</span>
+injuries = 1,800/mo × 12 × <span class="f-accent">0.6</span>
+<span class="f-comment">// 0.6 excludes over-65 overlap</span>
+      </div>
+      <div style="margin-top: 1rem;">
+        <div style="font-size: 13px; color: var(--ink-muted); margin-bottom: 10px;">User % growth by year</div>
+        <div style="font-size: 13px; margin-bottom: 4px; color: var(--ink-mid);">Year 1 — 0%</div>
+        <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+        <div style="font-size: 13px; margin-bottom: 4px; color: var(--ink-mid);">Year 2 — 0→1%</div>
+        <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
+        <div style="font-size: 13px; margin-bottom: 4px; color: var(--ink-mid);">Year 3 — 1→4%</div>
+        <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <p class="section-eyebrow">Section 02</p>
+  <h2 class="section-title">Financial projections</h2>
+  <p class="section-sub">Years 1–3: Turin only. Revenue grows from zero to €370K. Break-even in year 3.</p>
+
+  <div class="card">
+    <div class="card-title">5-year revenue overview</div>
+    <div class="chart-wrap" style="height:260px;">
+      <canvas id="revChart" role="img" aria-label="Bar chart HotToGo revenue years 1-5">Y1 €0 / Y2 €92.6K / Y3 €370.5K / Y4 €1.75M / Y5 €6.45M</canvas>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-swatch" style="background:#C94F28"></span>Turin only</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#2D7A5F"></span>Turin + Italy</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#4A8AC4"></span>Turin + Italy + Europe</span>
+    </div>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showYear(1,this)">Year 1</button>
+    <button class="tab-btn" onclick="showYear(2,this)">Year 2</button>
+    <button class="tab-btn" onclick="showYear(3,this)">Year 3</button>
+  </div>
+
+  <div id="yr-panel">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="card" style="margin-top: 1.5rem;">
+    <div class="card-title">Cumulative P&amp;L — years 1–3</div>
+    <div class="chart-wrap" style="height:200px;">
+      <canvas id="plChart" role="img" aria-label="Line chart cumulative P&L: Y1 -100K, Y2 -157.4K, Y3 +38.1K">Y1 -€100K, Y2 -€157.4K, Y3 +€38.1K</canvas>
+    </div>
+  </div>
+
+  <div class="milestones" style="margin-top:1.5rem;">
+    <div class="milestone">
+      <div class="milestone-icon">⚡</div>
+      <div>
+        <div class="milestone-label">Break-even point</div>
+        <div class="milestone-detail">213,072 service hours — reached in month 11 of year 3</div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-icon">📅</div>
+      <div>
+        <div class="milestone-label">Payback period</div>
+        <div class="milestone-detail">(Revenue − Profit) / Revenue × 12 = 10.7 months — effective month 11</div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-icon">✅</div>
+      <div>
+        <div class="milestone-label">Cumulative Y1–Y3</div>
+        <div class="milestone-detail">Net +€38,100 — positive at end of year 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPANSION -->
+<section id="expansion">
+  <p class="section-eyebrow">Section 03</p>
+  <h2 class="section-title">Expansion roadmap</h2>
+  <p class="section-sub">Year 4: 7 Italian cities (>350K pop.). Year 5: 5 major European cities (>390K pop.).</p>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showExpansion('it',this)">Year 4 — Italy <span class="badge badge-it">7 cities</span></button>
+    <button class="tab-btn" onclick="showExpansion('eu',this)">Year 5 — Europe <span class="badge badge-eu">5 cities</span></button>
+  </div>
+
+  <div id="exp-panel">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- VALUATION -->
+<section id="valuation">
+  <p class="section-eyebrow">Section 04</p>
+  <h2 class="section-title">Company valuation</h2>
+  <p class="section-sub">Venture Capital Method: Enterprise Value = Revenue × sector multiple at exit year.</p>
+
+  <div class="ev-grid">
+    <div class="ev-card">
+      <div class="ev-year">End of year 4</div>
+      <div class="ev-value">€8.7M</div>
+      <div class="ev-note">5× total revenue<br>Turin + 7 Italian cities</div>
+    </div>
+    <div class="ev-card highlight">
+      <div class="ev-year">End of year 5 — target exit</div>
+      <div class="ev-value">€51.6M</div>
+      <div class="ev-note">8× total Europe revenue<br>Turin + Italy + 5 EU cities</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Revenue build — year 4</div>
+      <div class="pl-row">
+        <span class="pl-label"><span class="pl-dot"></span>Revenue Turin (5%)</span>
+        <span class="pl-amount pos">€926,400</span>
+      </div>
+      <div class="pl-row">
+        <span class="pl-label"><span class="pl-dot"></span>Revenue 7 cities (0→1%)</span>
+        <span class="pl-amount pos">€823,104</span>
+      </div>
+      <div class="pl-total">
+        <span>Total revenue</span>
+        <span style="color:var(--brand);">€1,749,504</span>
+      </div>
+      <div style="margin-top: 12px; padding: 10px 14px; background: #FEF3E8; border-radius: var(--radius-sm); font-size: 13px; color: #7A3A10;">
+        EV = €1,749,504 × 5 = <strong>€8,747,520</strong>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Revenue build — year 5</div>
+      <div class="pl-row">
+        <span class="pl-label"><span class="pl-dot"></span>Revenue Turin (5%)</span>
+        <span class="pl-amount pos">€926,400</span>
+      </div>
+      <div class="pl-row">
+        <span class="pl-label"><span class="pl-dot"></span>7 Italian cities (1→2%)</span>
+        <span class="pl-amount pos">€1,646,208</span>
+      </div>
+      <div class="pl-row">
+        <span class="pl-label"><span class="pl-dot"></span>5 EU cities (0→1%)</span>
+        <span class="pl-amount pos">€3,873,600</span>
+      </div>
+      <div class="pl-total">
+        <span>Europe total</span>
+        <span style="color:var(--brand);">€6,446,208</span>
+      </div>
+      <div style="margin-top: 12px; padding: 10px 14px; background: #FEF3E8; border-radius: var(--radius-sm); font-size: 13px; color: #7A3A10;">
+        EV = €6,446,208 × 8 = <strong>€51,569,664</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Year 5 revenue breakdown</div>
+    <div class="chart-wrap" style="height:160px;">
+      <canvas id="revY5" role="img" aria-label="Horizontal bar chart year 5 revenue: Turin 926K, Italy cities 1.65M, EU cities 3.87M">Turin €926K / Italy cities €1.65M / EU cities €3.87M</canvas>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-swatch" style="background:#C94F28"></span>Turin</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#2D7A5F"></span>Italian cities</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#4A8AC4"></span>European cities</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 1rem; padding: 14px 18px; background: var(--bg-warm); border-radius: var(--radius); font-size: 13px; color: var(--ink-muted); line-height: 1.7;">
+    For pre-profit high-growth startups, run-rate revenue is the standard valuation base. The <strong style="color:var(--ink-mid);">Venture Capital Method</strong> applies a market multiple in line with comparable sector peers. Multiple increases from 5× to 8× reflects the expanded European footprint and de-risked revenue at exit. Data sources: ISTAT, INAIL, Eurostat, national statistical offices. AI was also used for data estimation.
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">HotToGo</div>
+  <div class="footer-note">5-year business plan — confidential</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// NAV ACTIVE
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -40% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// CHART DEFAULTS
+const ORANGE = '#C94F28';
+const GREEN = '#2D7A5F';
+const BLUE = '#4A8AC4';
+const gridColor = 'rgba(0,0,0,0.06)';
+const labelColor = '#8A8480';
+const baseOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: gridColor }, ticks: { color: labelColor, font: { size: 12, family: 'Inter' } } },
+    y: { grid: { color: gridColor }, ticks: { color: labelColor, font: { size: 12, family: 'Inter' } } }
+  }
+};
+
+// MARKET DONUT
+new Chart(document.getElementById('mktChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Elderly','Pregnant women','Injuries'],
+    datasets: [{ data: [175000,5200,12800], backgroundColor: [ORANGE, GREEN, BLUE], borderWidth: 0, hoverOffset: 8 }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => c.label + ': ' + c.raw.toLocaleString() } }
+    }
+  }
+});
+
+// REVENUE OVERVIEW
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Year 1','Year 2','Year 3','Year 4','Year 5'],
+    datasets: [{
+      data: [0, 92640, 370500, 1749504, 6446208],
+      backgroundColor: [ORANGE, ORANGE, ORANGE, GREEN, BLUE],
+      borderRadius: 6,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => '€' + c.raw.toLocaleString() } }
+    },
+    scales: {
+      ...baseOpts.scales,
+      y: { ...baseOpts.scales.y, ticks: { ...baseOpts.scales.y.ticks, callback: v => v >= 1000000 ? '€' + (v/1000000).toFixed(1)+'M' : v >= 1000 ? '€' + Math.round(v/1000)+'K' : '€'+v } }
+    }
+  }
+});
+
+// P&L LINE
+new Chart(document.getElementById('plChart'), {
+  type: 'line',
+  data: {
+    labels: ['Year 1','Year 2','Year 3'],
+    datasets: [{
+      data: [-100000,-157400,38100],
+      borderColor: ORANGE,
+      backgroundColor: 'rgba(201,79,40,0.07)',
+      fill: true,
+      tension: 0.35,
+      borderWidth: 2.5,
+      pointBackgroundColor: [ORANGE, ORANGE, GREEN],
+      pointRadius: 6,
+      pointHoverRadius: 8
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => (c.raw >= 0 ? '+' : '') + '€' + c.raw.toLocaleString() } }
+    },
+    scales: {
+      ...baseOpts.scales,
+      y: { ...baseOpts.scales.y, ticks: { ...baseOpts.scales.y.ticks, callback: v => (v>=0?'+':'') + '€' + Math.round(Math.abs(v)/1000)+'K' } }
+    }
+  }
+});
+
+// Y5 HORIZONTAL BAR
+new Chart(document.getElementById('revY5'), {
+  type: 'bar',
+  data: {
+    labels: ['Turin','Italian cities','European cities'],
+    datasets: [{
+      data: [926400, 1646208, 3873600],
+      backgroundColor: [ORANGE, GREEN, BLUE],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    ...baseOpts,
+    indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => '€' + c.raw.toLocaleString() } }
+    },
+    scales: {
+      x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, callback: v => '€' + Math.round(v/1000)+'K' } },
+      y: { ...baseOpts.scales.y }
+    }
+  }
+});
+
+// YEAR DETAIL
+const yearData = {
+  1: { label:'Year 1 — App development, no operations', users:'0%', revenue:0, costs:[{l:'Product development',a:50000},{l:'Marketing',a:15000},{l:'Personnel',a:30000},{l:'Legal & admin',a:5000}], result:-100000, cumulative:-100000 },
+  2: { label:'Year 2 — Launch, 0→1% users', users:'0→1%', revenue:92640, costs:[{l:'Personnel',a:120000},{l:'Legal & admin',a:5000},{l:'Marketing',a:25000}], result:-57400, cumulative:-157400 },
+  3: { label:'Year 3 — Growth, 1→4% users', users:'1→4%', revenue:370500, costs:[{l:'Personnel',a:130000},{l:'Legal & admin',a:5000},{l:'Marketing',a:40000}], result:195500, cumulative:38100 }
+};
+
+function showYear(y, btn) {
+  if (btn) {
+    document.querySelectorAll('#financials .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const d = yearData[y];
+  const costsRows = d.costs.map(c => `
+    <div class="pl-row">
+      <span class="pl-label"><span class="pl-dot"></span>${c.l}</span>
+      <span class="pl-amount neg">−€${c.a.toLocaleString()}</span>
+    </div>`).join('');
+  const revRow = d.revenue > 0 ? `
+    <div class="pl-row">
+      <span class="pl-label"><span class="pl-dot green"></span>Revenue</span>
+      <span class="pl-amount pos">+€${d.revenue.toLocaleString()}</span>
+    </div>` : '';
+  const resCls = d.result >= 0 ? 'pos' : 'neg';
+  const cumCls = d.cumulative >= 0 ? 'pos' : 'neg';
+  document.getElementById('yr-panel').innerHTML = `
+    <div class="metric-grid">
+      <div class="metric-card"><div class="mc-label">User %</div><div class="mc-value brand-col">${d.users}</div></div>
+      <div class="metric-card"><div class="mc-label">Revenue</div><div class="mc-value ${d.revenue>0?'pos':''}">${d.revenue>0?'€'+d.revenue.toLocaleString():'€0'}</div></div>
+      <div class="metric-card"><div class="mc-label">Net result</div><div class="mc-value ${resCls}">${d.result>=0?'+':''}€${Math.abs(d.result).toLocaleString()}</div></div>
+      <div class="metric-card"><div class="mc-label">Cumulative</div><div class="mc-value ${cumCls}">${d.cumulative>=0?'+':''}€${Math.abs(d.cumulative).toLocaleString()}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">${d.label}</div>
+      ${revRow}${costsRows}
+      <div class="pl-total">
+        <span>Net result</span>
+        <span class="${resCls}" style="color: ${d.result>=0?'var(--success)':'var(--danger)'};">${d.result>=0?'+':''}€${Math.abs(d.result).toLocaleString()}</span>
+      </div>
+    </div>`;
+}
+showYear(1);
+
+// EXPANSION
+const expData = {
+  it: {
+    note: 'Turin stabilises at 5%. New Italian cities enter at 0→1% user adoption.',
+    cities: [
+      {n:'Rome',pop:'2,744,528',el:'617,000',pr:'16,400',inj:'41,000',tot:'674,400'},
+      {n:'Milan',pop:'1,363,713',el:'308,000',pr:'8,800',inj:'20,300',tot:'337,100'},
+      {n:'Naples',pop:'903,998',el:'171,000',pr:'6,300',inj:'13,400',tot:'190,700'},
+      {n:'Palermo',pop:'625,765',el:'125,000',pr:'4,000',inj:'9,300',tot:'138,300'},
+      {n:'Genoa',pop:'566,569',el:'161,000',pr:'2,800',inj:'8,400',tot:'172,200'},
+      {n:'Bologna',pop:'391,724',el:'95,000',pr:'2,100',inj:'5,700',tot:'102,800'},
+      {n:'Florence',pop:'361,574',el:'92,000',pr:'1,900',inj:'5,400',tot:'99,300'},
+    ],
+    total:'1,714,000',
+    revs:[{l:'Revenue Turin (5%)',v:'€926,400'},{l:'Revenue 7 cities (0→1%)',v:'€823,104'},{l:'Total revenue',v:'€1,749,504'},{l:'EV (5× revenue)',v:'€8,747,520',highlight:true}]
+  },
+  eu: {
+    note: 'Italian cities grow to 1→2%. New European cities enter at 0→1% user adoption.',
+    cities: [
+      {n:'London',pop:'9,000,000',el:'1,440,000',pr:'99,000',inj:'135,000',tot:'1,674,000'},
+      {n:'Berlin',pop:'3,700,000',el:'703,000',pr:'33,300',inj:'55,500',tot:'791,800'},
+      {n:'Madrid',pop:'3,500,000',el:'700,000',pr:'28,000',inj:'52,500',tot:'780,500'},
+      {n:'Warsaw',pop:'1,860,000',el:'353,400',pr:'16,700',inj:'27,900',tot:'398,000'},
+      {n:'Paris',pop:'2,100,000',el:'336,000',pr:'23,100',inj:'31,500',tot:'390,600'},
+    ],
+    total:'4,034,900',
+    revs:[{l:'Turin (5%)',v:'€926,400'},{l:'7 Italian cities (1→2%)',v:'€1,646,208'},{l:'Italy total',v:'€2,572,608'},{l:'5 EU cities (0→1%)',v:'€3,873,600'},{l:'Europe total',v:'€6,446,208'},{l:'EV (8× Europe rev.)',v:'€51,569,664',highlight:true}]
+  }
+};
+
+function showExpansion(id, btn) {
+  if (btn) {
+    document.querySelectorAll('#expansion .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const d = expData[id];
+  const rows = d.cities.map(c => `
+    <tr>
+      <td class="city-name">${c.n}</td>
+      <td class="num">${c.pop}</td>
+      <td class="num">${c.el}</td>
+      <td class="num">${c.pr}</td>
+      <td class="num">${c.inj}</td>
+      <td class="target-val">${c.tot}</td>
+    </tr>`).join('');
+  const revRows = d.revs.map(r => r.highlight
+    ? `<div class="pl-total"><span>${r.l}</span><span style="color:var(--brand);">${r.v}</span></div>`
+    : `<div class="pl-row"><span class="pl-label"><span class="pl-dot green"></span>${r.l}</span><span class="pl-amount pos">${r.v}</span></div>`
+  ).join('');
+  document.getElementById('exp-panel').innerHTML = `
+    <div style="font-size:13px; color:var(--ink-muted); background:var(--bg-warm); border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:1rem;">${d.note}</div>
+    <div class="card">
+      <div class="card-title">Target market by city</div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>City</th><th class="num">Population</th><th class="num">Elderly</th><th class="num">Pregnant</th><th class="num">Injuries</th><th class="num" style="color:var(--brand);">Target</th></tr></thead>
+          <tbody>${rows}<tr><td class="city-name">Total</td><td></td><td></td><td></td><td></td><td class="target-val">${d.total}</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Revenue calculation</div>
+      ${revRows}
+    </div>`;
+}
+showExpansion('it');
+</script>
+</body>
+</html>
